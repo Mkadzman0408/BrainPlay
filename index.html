@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainPlay Minigames | Cognitive Development Hub</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="BrainPlay offers high-fidelity, educational minigames and e-books by famous kid authors for kids aged 5 to 15 to foster critical thinking, math analytics, and language.">
+  <meta name="keywords" content="educational games, minigames for kids, kid authors, e-books for kids, brain development, children cognitive training">
+  <meta name="author" content="BrainPlay Team">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Particle Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Main Container -->
+  <div class="app-container">
+
+    <!-- Header / Dashboard Info -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon-wrap">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 18H11V16H13V18ZM13 14H11V8H13V14Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>BrainPlay</h1>
+          <span class="tagline">Play &bull; Learn &bull; Grow</span>
+        </div>
+      </div>
+
+      <!-- User XP Dashboard -->
+      <div class="user-dashboard-widget">
+        <div class="avatar-wrap">
+          <span class="avatar-emoji">🦊</span>
+        </div>
+        <div class="user-info">
+          <div class="user-name-row">
+            <span class="user-name">Aiden</span>
+            <span class="user-tier">Explorer</span>
+          </div>
+          <div class="xp-bar-container">
+            <div class="xp-label">
+              <span id="current-xp">1,200</span> <span class="xp-max">/ 2,000 XP</span>
+            </div>
+            <div class="xp-bar">
+              <div class="xp-bar-fill" style="width: 60%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top Autoplay Gameplay Video Banner -->
+    <section class="hero-video-banner-section">
+      <div class="hero-video-container glass-panel">
+        <!-- Loop gameplay trailer / platform preview -->
+        <video id="hero-promo-video" autoplay loop muted playsinline class="hero-video">
+          <!-- Placeholder clip path, will render black/glow frame if missing, fully responsive -->
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-kids-playing-and-learning-at-home-43288-large.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay-details">
+          <div class="banner-badge">✨ NEW FEATURE SCREEN</div>
+          <h2 class="banner-title">Welcome to the BrainPlay Sandbox!</h2>
+          <p class="banner-sub">Explore games created for child development & e-books written entirely by talented kid authors!</p>
+          <button id="hero-video-mute-btn" class="mute-toggle-btn">
+            <span class="mute-icon">🔇</span> Mute Intro
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Core Tabs -->
+    <section class="navigation-controls">
+      <div class="tabs-slider-wrap three-tabs">
+        <button id="tab-genre" class="tab-btn active" data-tab="genre">
+          <svg class="tab-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+          Games Genre
+        </button>
+        <button id="tab-age" class="tab-btn" data-tab="age">
+          <svg class="tab-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          Age Wise
+        </button>
+        <button id="tab-ebook" class="tab-btn" data-tab="ebook">
+          <svg class="tab-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          📚 E-books
+        </button>
+        <div class="active-tab-indicator"></div>
+      </div>
+
+      <!-- Contextual Sub-filters Bar -->
+      <div id="sub-filters-container" class="sub-filters-row">
+        <!-- Will be dynamically populated depending on active tab -->
+      </div>
+    </section>
+
+    <!-- Game/Book Deck (Main Grid Area) -->
+    <main class="game-deck-section">
+      <div id="game-grid" class="game-grid">
+        <!-- Game / E-book Cards loaded dynamically -->
+      </div>
+
+      <!-- Interactive Trailer Section -->
+      <div id="trailer-section" class="trailer-container hidden">
+        <div class="trailer-theater glass-panel">
+          <header class="trailer-header">
+            <div class="trailer-info">
+              <span class="live-indicator">🎥 LIVE TRAILER</span>
+              <h2>BrainPlay 30s Interactive Gameplay Trailer</h2>
+              <p>Count animals, catch flying words, and program bots in action!</p>
+            </div>
+            <div class="trailer-stats">
+              <div class="stat-pill count-pops">💥 Pops: <span id="trailer-pop-count">0</span></div>
+              <div class="stat-pill count-words">🔤 Words: <span id="trailer-word-count">0</span></div>
+              <div class="stat-pill score-xp">✨ XP: <span id="trailer-xp-count">0</span></div>
+            </div>
+          </header>
+
+          <!-- Dynamic Theater Stage -->
+          <div id="trailer-stage" class="trailer-stage scene-safari">
+            <!-- Canvas/elements generated here -->
+            <div id="trailer-canvas-area" class="trailer-canvas-area"></div>
+            
+            <!-- Dynamic Subtitles/Caption overlays -->
+            <div class="trailer-subtitles">
+              <p id="trailer-subtitle-text">[Soundtrack plays. Welcoming early learners!]</p>
+            </div>
+
+            <!-- Floating Mascot Companion bubble -->
+            <div class="mascot-bubble">
+              <span class="mascot-emoji">🦊</span>
+              <div class="bubble-text" id="mascot-bubble-text">Tap the animals to count them!</div>
+            </div>
+
+            <!-- Cinematic Transition Screen Wipe -->
+            <div id="trailer-screen-wipe" class="screen-wipe"></div>
+
+            <!-- End Screen Overlay -->
+            <div id="trailer-end-overlay" class="trailer-end-overlay hidden">
+              <div class="end-card glass-panel">
+                <div class="end-emoji">🏆</div>
+                <h3>Superstar Trailer Complete!</h3>
+                <p>You did an amazing job playing along with the minigames!</p>
+                <div class="end-metrics">
+                  <div class="metric"><span class="metric-val" id="end-pops">0</span> Pops</div>
+                  <div class="metric"><span class="metric-val" id="end-words">0</span> Words Caught</div>
+                  <div class="metric"><span class="metric-val" id="end-xp">+0</span> Brain XP Earned</div>
+                </div>
+                <div class="badge-unlocked">
+                  <span class="badge-icon">🎖️</span>
+                  <div>
+                    <strong>Trailer Champion Badge</strong>
+                    <p>Awarded for high interactivity & visual agility!</p>
+                  </div>
+                </div>
+                <div class="end-actions">
+                  <button id="trailer-replay-btn" class="end-btn replay">🔁 Replay Trailer</button>
+                  <button id="trailer-games-btn" class="end-btn active">🎮 Play Full Games</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Timeline and Controls -->
+          <footer class="trailer-controls">
+            <button id="trailer-play-btn" class="control-circle">
+              <span class="play-icon">⏸️</span>
+            </button>
+            <div class="timeline-container">
+              <span class="time-label current" id="trailer-current-time">0:00</span>
+              <div class="timeline-track" id="trailer-timeline-track">
+                <div class="timeline-fill" id="trailer-timeline-fill"></div>
+                <!-- Interactive Markers for scenes -->
+                <div class="timeline-marker m1 active" style="left: 0%;" data-scene="safari" data-label="Counting Safari (5-7)"></div>
+                <div class="timeline-marker m2" style="left: 33.33%;" data-scene="spell" data-label="Sky Spell (8-10)"></div>
+                <div class="timeline-marker m3" style="left: 66.66%;" data-scene="code" data-label="Code-A-Bot (11-12)"></div>
+              </div>
+              <span class="time-label duration">0:30</span>
+            </div>
+            <div class="action-buttons">
+              <button id="trailer-mute-btn" class="control-btn muted">
+                🔊 Unmute Audio
+              </button>
+              <button id="trailer-parent-info-btn" class="control-btn info">
+                💡 Parent Stats: ON
+              </button>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer / Parent Dashboard Trigger -->
+    <footer class="app-footer">
+      <p>&copy; 2026 BrainPlay. Fully safe, COPPA certified cognitive sandbox.</p>
+      <button id="parent-portal-toggle" class="parent-portal-btn">
+        <span class="parent-btn-icon">🔐</span> Parent Control Panel
+      </button>
+    </footer>
+
+    <!-- Expandable Parent Control Panel -->
+    <section id="parent-panel" class="parent-panel-overlay hidden">
+      <div class="parent-panel-content">
+        <header class="parent-panel-header">
+          <div class="parent-header-title">
+            <h3>🔑 Parent & Educator Portal</h3>
+            <p>Real-time analytics, skill-growth metrics, and custom timers</p>
+          </div>
+          <button id="close-parent-panel" class="close-btn-simple">&times;</button>
+        </header>
+
+        <div class="parent-grid">
+          <!-- Left: Spider Web Progress Chart -->
+          <div class="parent-card parent-chart-card">
+            <h4>🧠 Cognitive Development Spectrum</h4>
+            <div class="chart-wrapper">
+              <svg id="radar-chart" viewBox="0 0 200 200">
+                <!-- Radar grid rings -->
+                <circle cx="100" cy="100" r="80" class="radar-ring" />
+                <circle cx="100" cy="100" r="60" class="radar-ring" />
+                <circle cx="100" cy="100" r="40" class="radar-ring" />
+                <circle cx="100" cy="100" r="20" class="radar-ring" />
+                <!-- Grid Lines -->
+                <line x1="100" y1="20" x2="100" y2="180" class="radar-axis" />
+                <line x1="20" y1="100" x2="180" y2="100" class="radar-axis" />
+                <line x1="43.4" y1="43.4" x2="156.6" y2="156.6" class="radar-axis" />
+                <line x1="43.4" y1="156.6" x2="156.6" y2="43.4" class="radar-axis" />
+                <!-- Labels -->
+                <text x="100" y="15" text-anchor="middle" class="chart-label label-logic">Logic</text>
+                <text x="185" y="103" text-anchor="start" class="chart-label label-math">Math</text>
+                <text x="156.6" y="166.6" text-anchor="start" class="chart-label label-focus">Focus</text>
+                <text x="43.4" y="166.6" text-anchor="end" class="chart-label label-memory">Memory</text>
+                <text x="15" y="103" text-anchor="end" class="chart-label label-language">Language</text>
+                <!-- Filled Data Shape -->
+                <polygon id="radar-polygon" points="100,60 148,100 135,135 70,130 60,100" class="radar-data" />
+                <!-- Data Point Circles -->
+                <circle id="pt-logic" cx="100" cy="60" r="4" class="radar-dot dot-logic" />
+                <circle id="pt-math" cx="148" cy="100" r="4" class="radar-dot dot-math" />
+                <circle id="pt-focus" cx="135" cy="135" r="4" class="radar-dot dot-focus" />
+                <circle id="pt-memory" cx="70" cy="130" r="4" class="radar-dot dot-memory" />
+                <circle id="pt-language" cx="60" cy="100" r="4" class="radar-dot dot-language" />
+              </svg>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-color logic"></span>Logic</span>
+              <span class="legend-item"><span class="legend-color math"></span>Math</span>
+              <span class="legend-item"><span class="legend-color focus"></span>Focus</span>
+              <span class="legend-item"><span class="legend-color memory"></span>Memory</span>
+              <span class="legend-item"><span class="legend-color language"></span>Language</span>
+            </div>
+          </div>
+
+          <!-- Right: Control Panel (Timer, Streak) -->
+          <div class="parent-card parent-controls-card">
+            <h4>⚙️ Session Controls</h4>
+            
+            <!-- Timer Slider -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <span class="label-heading">Play Session Time Limit</span>
+                <span id="session-time-value" class="label-val">30 mins</span>
+              </div>
+              <input type="range" id="session-time-slider" min="10" max="120" step="5" value="30" class="modern-slider">
+              <p class="control-subtext">The app freezes and suggests healthy outdoor playtime once limit is reached.</p>
+            </div>
+
+            <!-- Subscription Status Widget -->
+            <div class="recap-list" style="margin-top: 0.5rem;">
+              <h5>📚 Library Subscription Status</h5>
+              <div class="recap-item" style="border-color: var(--primary-purple); background: rgba(138, 43, 226, 0.05);">
+                <span class="recap-title">BrainPlay Book Club</span>
+                <span id="parent-sub-status" class="recap-data txt-orange">🔴 Inactive</span>
+              </div>
+            </div>
+
+            <!-- Activity Recap -->
+            <div class="recap-list">
+              <h5>📊 Weekly Learning Analytics</h5>
+              <div class="recap-item">
+                <span class="recap-title">Total Active Brainplay</span>
+                <span class="recap-data">1hr 15m</span>
+              </div>
+              <div class="recap-item">
+                <span class="recap-title">Highest Practiced Genre</span>
+                <span class="recap-data txt-mint">Logic & Puzzles</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Detail Modal (Showcase Area) -->
+    <section id="game-modal" class="modal-overlay hidden">
+      <div class="modal-content glass-panel">
+        <button id="close-modal" class="close-modal-btn">&times;</button>
+        
+        <div class="modal-grid">
+          <!-- Left Column: Rich Media Sandbox -->
+          <div class="modal-media-side">
+            <div class="media-box-wrapper">
+              <!-- Static Visuals / Simulated Video Trailer -->
+              <div id="modal-video-container" class="video-preview-wrapper">
+                <img id="modal-game-cover" src="" alt="Game Poster" class="modal-main-poster">
+                <!-- Video Simulator Overlay (animated canvas/gif mockup layout) -->
+                <div class="video-overlay-play hidden">
+                  <div class="video-progress-bar">
+                    <div class="video-progress-fill"></div>
+                  </div>
+                  <div class="sound-caption-bubble">
+                    <span id="video-caption">[Lively Forest Chimes]</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Media Slider Indicators (Dots) -->
+              <div class="media-selector-dots">
+                <button class="media-dot active" data-index="0"></button>
+                <button class="media-dot" data-index="1"></button>
+                <button class="media-dot" data-index="2"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Detail description -->
+          <div class="modal-info-side">
+            <div class="modal-badge-row">
+              <span id="modal-age-badge" class="age-badge">Ages 5-7</span>
+              <span id="modal-genre-badge" class="genre-badge logic">Logic & Puzzles</span>
+            </div>
+            <h2 id="modal-title">Game Title</h2>
+            <p id="modal-description" class="game-description">Detailed description of the gameplay and intellectual mechanics.</p>
+            
+            <div class="developmental-value-card">
+              <h4>🎯 Cognitive Skills Developed</h4>
+              <ul id="modal-skills-list" class="skills-bullets">
+                <li>Dynamic sequential problem solving.</li>
+                <li>Mental math recall speed increases.</li>
+              </ul>
+            </div>
+
+            <!-- Big Play Button -->
+            <button id="launch-game-btn" class="launch-game-btn">
+              <span class="btn-bubble-shine"></span>
+              🎮 PLAY NOW
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- e-Book Library & Purchase Modal -->
+    <section id="ebook-modal" class="modal-overlay hidden">
+      <div class="modal-content glass-panel" style="max-width: 750px;">
+        <button id="close-ebook-modal" class="close-modal-btn">&times;</button>
+        
+        <div class="modal-grid">
+          <!-- Left Column: Ebook Cover Showcase -->
+          <div class="modal-media-side" style="padding: 2.5rem 2rem; justify-content: center; align-items: center;">
+            <div class="ebook-3d-wrapper">
+              <div class="ebook-3d-book">
+                <img id="ebook-modal-cover" src="" alt="Book Cover" class="ebook-cover-image">
+                <div class="book-spine"></div>
+              </div>
+            </div>
+            <div class="author-credits-badge" style="margin-top: 1.5rem; text-align: center;">
+              <span class="emoji-author-credit">✍️</span> 
+              <span id="ebook-modal-author-credit" class="author-bold">Written by Lily (Age 9)</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Subscription & Checkout Panel -->
+          <div class="modal-info-side">
+            <div class="modal-badge-row">
+              <span id="ebook-modal-age" class="age-badge">Ages 5-7</span>
+              <span class="genre-badge language" style="background: var(--accent-orange);">📚 Kid-Written</span>
+            </div>
+            <h2 id="ebook-modal-title">Adventure of the Lost Dragon</h2>
+            <p id="ebook-modal-desc" class="game-description">A magical adventure story of bravery and friendship, filled with interactive word challenges.</p>
+
+            <!-- Locked Reader Teaser -->
+            <div id="ebook-reader-teaser" class="locked-reader-box">
+              <div class="locked-overlay">
+                <span class="lock-large-icon">🔒</span>
+                <p>Subscribe or Buy this book to read the full illustrated pages!</p>
+              </div>
+              <div class="teaser-page-blur">
+                <p class="teaser-text">Once upon a time in the glowing forests of Nebula... there lived a little blue dragon named Pippin. Pippin loved to count shiny crystals, but one day...</p>
+              </div>
+            </div>
+
+            <!-- Subscription & Purchase Offers Card -->
+            <div id="checkout-container" class="checkout-offers-card">
+              <h4>Parents Portal Secure Purchase</h4>
+              
+              <div class="offers-row">
+                <button id="buy-once-btn" class="offer-option-btn">
+                  <span class="offer-title">Unlock Book Only</span>
+                  <span class="offer-price">$2.99</span>
+                </button>
+                <button id="subscribe-all-btn" class="offer-option-btn primary-offer">
+                  <span class="offer-badge-promo">BEST VALUE</span>
+                  <span class="offer-title">Subscribe to All Books</span>
+                  <span class="offer-price">$4.99<small>/mo</small></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Parents COPPA Checkout Verification Gate (Hidden by default, triggered on purchase click) -->
+            <div id="parent-gate-container" class="parent-gate-card hidden">
+              <h4>🔐 Parent Security Gate</h4>
+              <p>For safety compliance, please solve this simple math puzzle to verify you are a parent:</p>
+              <div class="gate-math-row">
+                <span id="gate-question-text" class="gate-equation">7 x 8 = </span>
+                <input type="number" id="gate-answer-input" class="gate-input" placeholder="??">
+                <button id="verify-gate-btn" class="sub-filter-btn active logic" style="padding: 0.5rem 1.25rem;">Confirm</button>
+              </div>
+              <p id="gate-error-message" class="gate-error hidden">Oops! Please try again.</p>
+              <button id="back-to-offers-btn" class="gate-cancel-link">Cancel purchase</button>
+            </div>
+
+            <!-- Dynamic Interactive Reader (Unlocks after successful Parent Gate Verification) -->
+            <div id="interactive-reader-container" class="interactive-reader-box hidden">
+              <div class="reader-header-nav">
+                <span id="reader-page-num" class="reader-pages-label">Page 1 / 3</span>
+                <div class="reader-nav-arrows">
+                  <button id="prev-page-btn" class="reader-nav-btn">&larr;</button>
+                  <button id="next-page-btn" class="reader-nav-btn">&rarr;</button>
+                </div>
+              </div>
+              <div id="reader-page-content" class="reader-page-viewport">
+                <!-- Illustrated pages go here dynamically -->
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gameplay Overlay Arena (Playable frame) -->
+    <section id="gameplay-modal" class="gameplay-modal-overlay hidden">
+      <div class="gameplay-modal-content">
+        <header class="gameplay-header">
+          <div class="gameplay-header-info">
+            <span class="gameplay-game-emoji">🦒</span>
+            <h3 id="active-game-name">Counting Safari</h3>
+          </div>
+          <div class="gameplay-stats">
+            <span class="gameplay-points"><span id="gameplay-xp-reward">+150 XP</span></span>
+            <button id="close-gameplay-btn" class="close-gameplay-btn">&times;</button>
+          </div>
+        </header>
+
+        <!-- Dynamic Game Screen Sandbox (Counting Safari Canvas Game) -->
+        <div id="gameplay-sandbox" class="gameplay-sandbox-container">
+          <!-- Game screens load here dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Custom Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
